@@ -18,6 +18,7 @@ export interface CreateOrderInput {
   country: string;
   amount: number;
   paymentMethod: CreateOrderInputPaymentMethod;
+  beneficiaryName?: string;
   notes?: string;
   bookingDate?: string;
   executionDate?: string;

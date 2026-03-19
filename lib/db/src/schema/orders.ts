@@ -15,6 +15,7 @@ export const ordersTable = pgTable("orders", {
   amount: numeric("amount", { precision: 12, scale: 2 }).notNull().default("0"),
   paymentMethod: text("payment_method").notNull().default("cash"),
   status: text("status").notNull().default("new"),
+  beneficiaryName: text("beneficiary_name"),
   notes: text("notes"),
   designUrl: text("design_url"),
   videoUrl: text("video_url"),

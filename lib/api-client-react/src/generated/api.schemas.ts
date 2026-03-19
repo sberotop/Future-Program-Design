@@ -119,6 +119,7 @@ export interface Order {
   amount: number;
   paymentMethod: OrderPaymentMethod;
   status: OrderStatus;
+  beneficiaryName?: string;
   notes?: string;
   designUrl?: string;
   videoUrl?: string;
@@ -165,6 +166,7 @@ export interface CreateOrderInput {
   country: string;
   amount: number;
   paymentMethod: CreateOrderInputPaymentMethod;
+  beneficiaryName?: string;
   notes?: string;
   bookingDate?: string;
   executionDate?: string;
@@ -220,6 +222,7 @@ export interface UpdateOrderInput {
   amount?: number;
   paymentMethod?: UpdateOrderInputPaymentMethod;
   status?: UpdateOrderInputStatus;
+  beneficiaryName?: string;
   notes?: string;
   bookingDate?: string;
   executionDate?: string;

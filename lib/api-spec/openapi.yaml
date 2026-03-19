@@ -632,6 +632,8 @@ components:
         status:
           type: string
           enum: [new, in_progress, slaughtered, video_uploaded, delivered]
+        beneficiaryName:
+          type: string
         notes:
           type: string
         designUrl:
@@ -678,6 +680,8 @@ components:
         paymentMethod:
           type: string
           enum: [cash, transfer, other]
+        beneficiaryName:
+          type: string
         notes:
           type: string
         bookingDate:
@@ -717,6 +721,8 @@ components:
         status:
           type: string
           enum: [new, in_progress, slaughtered, video_uploaded, delivered]
+        beneficiaryName:
+          type: string
         notes:
           type: string
         bookingDate:
