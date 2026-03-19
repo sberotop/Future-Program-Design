@@ -55,7 +55,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
             <span className="font-display font-bold text-white text-xl">ص</span>
           </div>
           <div>
-            <h1 className="font-display font-bold text-xl tracking-tight text-white">إدارة الصدقات</h1>
+            <h1 className="font-display font-bold text-xl tracking-tight text-white">مؤسسة الرشيدي</h1>
             <p className="text-sidebar-foreground/70 text-xs">نظام الإدارة الموحد</p>
           </div>
         </div>
