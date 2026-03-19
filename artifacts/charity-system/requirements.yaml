@@ -1,0 +1,16 @@
+packages:
+  "recharts": "For dashboard and reporting charts"
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "date-fns": "For formatting dates properly"
+  "clsx": "For conditional class merging"
+  "tailwind-merge": "For merging tailwind classes safely"
+
+images:
+  - path: "artifacts/charity-system/public/images/islamic-pattern.png"
+    description: "Subtle geometric Islamic pattern in very light gold and pale green, abstract and minimal, suitable for a background watermark"
+    aspect_ratio: "16:9"
+
+notes:
+  - "The application is entirely in RTL (Arabic) direction."
+  - "Using API hooks from @workspace/api-client-react."
+  - "Theme colors are derived from Islamic Green and Gold tones."

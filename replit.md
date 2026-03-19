@@ -2,7 +2,16 @@
 
 ## Overview
 
-pnpm workspace monorepo using TypeScript. Each package manages its own dependencies.
+نظام إدارة الصدقات والعقائق - A full-stack charity management web system built with React + Vite frontend and Express backend. The system manages orders (aqeeqa/sadaqa/nadr), partner pages, financial accounts, and generates reports. The UI is fully in Arabic with RTL layout.
+
+## Features
+
+- **Dashboard** - Real-time stats, charts by service type/country, monthly revenue
+- **Orders Management** - Full CRUD with status workflow (جديد → جاري التنفيذ → تم الذبح → تم رفع الفيديو → تم التسليم)
+- **Partner Pages** - Per-page financial accounts with WhatsApp auto-send support
+- **Accounts & Treasury** - Transactions per page, income/expense tracking
+- **Reports** - Date-filtered reports with charts
+- **Users** - Role-based access (مدير / موظف استقبال / مصمم / منفذ)
 
 ## Stack
 

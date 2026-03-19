@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "نظام إدارة الصدقات والعقائق"
+version = "1.0.0"
+id = "artifacts/charity-system"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 18890
+
+[services.development]
+run = "pnpm --filter @workspace/charity-system run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/charity-system", "run", "build" ]
+publicDir = "artifacts/charity-system/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "18890"
+BASE_PATH = "/"

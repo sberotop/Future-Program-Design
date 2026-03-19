@@ -1,22 +1,33 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: نظام إدارة الصدقات والعقائق API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: pages
+    description: Partner pages/organizations management
+  - name: orders
+    description: Orders management (aqeeqa/sadaqa/nadr)
+  - name: transactions
+    description: Financial transactions
+  - name: users
+    description: User management
+  - name: reports
+    description: Reports and statistics
+  - name: dashboard
+    description: Dashboard statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +35,462 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /pages:
+    get:
+      operationId: getPages
+      tags: [pages]
+      summary: Get all partner pages
+      responses:
+        "200":
+          description: List of pages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Page"
+    post:
+      operationId: createPage
+      tags: [pages]
+      summary: Create a new partner page
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePageInput"
+      responses:
+        "201":
+          description: Created page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+
+  /pages/{id}:
+    get:
+      operationId: getPage
+      tags: [pages]
+      summary: Get a single page by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Page details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+    put:
+      operationId: updatePage
+      tags: [pages]
+      summary: Update a page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePageInput"
+      responses:
+        "200":
+          description: Updated page
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Page"
+    delete:
+      operationId: deletePage
+      tags: [pages]
+      summary: Delete a page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /pages/{id}/summary:
+    get:
+      operationId: getPageSummary
+      tags: [pages]
+      summary: Get financial summary for a specific page
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Page financial summary
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PageSummary"
+
+  /orders:
+    get:
+      operationId: getOrders
+      tags: [orders]
+      summary: Get all orders
+      parameters:
+        - name: pageId
+          in: query
+          schema:
+            type: integer
+        - name: status
+          in: query
+          schema:
+            type: string
+        - name: serviceType
+          in: query
+          schema:
+            type: string
+        - name: country
+          in: query
+          schema:
+            type: string
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of orders
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Order"
+    post:
+      operationId: createOrder
+      tags: [orders]
+      summary: Create a new order
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateOrderInput"
+      responses:
+        "201":
+          description: Created order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}:
+    get:
+      operationId: getOrder
+      tags: [orders]
+      summary: Get a single order by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Order details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    put:
+      operationId: updateOrder
+      tags: [orders]
+      summary: Update an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateOrderInput"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+    delete:
+      operationId: deleteOrder
+      tags: [orders]
+      summary: Delete an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /orders/{id}/status:
+    patch:
+      operationId: updateOrderStatus
+      tags: [orders]
+      summary: Update order status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdateStatusInput"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}/upload-design:
+    post:
+      operationId: uploadDesign
+      tags: [orders]
+      summary: Upload design image for an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadLinkInput"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /orders/{id}/upload-video:
+    post:
+      operationId: uploadVideo
+      tags: [orders]
+      summary: Upload video link for an order
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UploadLinkInput"
+      responses:
+        "200":
+          description: Updated order
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Order"
+
+  /transactions:
+    get:
+      operationId: getTransactions
+      tags: [transactions]
+      summary: Get all transactions
+      parameters:
+        - name: pageId
+          in: query
+          schema:
+            type: integer
+        - name: type
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of transactions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Transaction"
+    post:
+      operationId: createTransaction
+      tags: [transactions]
+      summary: Create a new transaction
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateTransactionInput"
+      responses:
+        "201":
+          description: Created transaction
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Transaction"
+
+  /users:
+    get:
+      operationId: getUsers
+      tags: [users]
+      summary: Get all users
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [users]
+      summary: Create a new user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserInput"
+      responses:
+        "201":
+          description: Created user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /users/{id}:
+    put:
+      operationId: updateUser
+      tags: [users]
+      summary: Update a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateUserInput"
+      responses:
+        "200":
+          description: Updated user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [users]
+      summary: Delete a user
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SuccessResponse"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /reports/orders:
+    get:
+      operationId: getOrdersReport
+      tags: [reports]
+      summary: Get orders report
+      parameters:
+        - name: startDate
+          in: query
+          schema:
+            type: string
+        - name: endDate
+          in: query
+          schema:
+            type: string
+        - name: pageId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Orders report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrdersReport"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +501,436 @@ components:
       required:
         - status
 
+    SuccessResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        message:
+          type: string
+      required:
+        - success
+
+    Page:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        type:
+          type: string
+          enum: [page, association, individual]
+        phone:
+          type: string
+        whatsappNumber:
+          type: string
+        autoSendEnabled:
+          type: boolean
+        whatsappTemplate:
+          type: string
+        balance:
+          type: number
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        notes:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - type
+        - autoSendEnabled
+        - balance
+        - totalIncome
+        - totalExpenses
+        - createdAt
+
+    CreatePageInput:
+      type: object
+      properties:
+        name:
+          type: string
+        type:
+          type: string
+          enum: [page, association, individual]
+        phone:
+          type: string
+        whatsappNumber:
+          type: string
+        autoSendEnabled:
+          type: boolean
+        whatsappTemplate:
+          type: string
+        notes:
+          type: string
+      required:
+        - name
+        - type
+        - autoSendEnabled
+
+    PageSummary:
+      type: object
+      properties:
+        pageId:
+          type: integer
+        pageName:
+          type: string
+        totalIncome:
+          type: number
+        totalExpenses:
+          type: number
+        balance:
+          type: number
+        ordersCount:
+          type: integer
+        completedOrders:
+          type: integer
+        pendingOrders:
+          type: integer
+      required:
+        - pageId
+        - pageName
+        - totalIncome
+        - totalExpenses
+        - balance
+        - ordersCount
+        - completedOrders
+        - pendingOrders
+
+    Order:
+      type: object
+      properties:
+        id:
+          type: integer
+        orderNumber:
+          type: string
+        clientName:
+          type: string
+        clientPhone:
+          type: string
+        pageId:
+          type: integer
+        pageName:
+          type: string
+        serviceType:
+          type: string
+          enum: [aqeeqa, sadaqa, nadr, other]
+        animalType:
+          type: string
+          enum: [sheep, goat, cow, other]
+        country:
+          type: string
+        amount:
+          type: number
+        paymentMethod:
+          type: string
+          enum: [cash, transfer, other]
+        status:
+          type: string
+          enum: [new, in_progress, slaughtered, video_uploaded, delivered]
+        notes:
+          type: string
+        designUrl:
+          type: string
+        videoUrl:
+          type: string
+        bookingDate:
+          type: string
+        executionDate:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - orderNumber
+        - clientName
+        - serviceType
+        - animalType
+        - country
+        - amount
+        - paymentMethod
+        - status
+        - createdAt
+
+    CreateOrderInput:
+      type: object
+      properties:
+        clientName:
+          type: string
+        clientPhone:
+          type: string
+        pageId:
+          type: integer
+        serviceType:
+          type: string
+          enum: [aqeeqa, sadaqa, nadr, other]
+        animalType:
+          type: string
+          enum: [sheep, goat, cow, other]
+        country:
+          type: string
+        amount:
+          type: number
+        paymentMethod:
+          type: string
+          enum: [cash, transfer, other]
+        notes:
+          type: string
+        bookingDate:
+          type: string
+        executionDate:
+          type: string
+      required:
+        - clientName
+        - serviceType
+        - animalType
+        - country
+        - amount
+        - paymentMethod
+
+    UpdateOrderInput:
+      type: object
+      properties:
+        clientName:
+          type: string
+        clientPhone:
+          type: string
+        pageId:
+          type: integer
+        serviceType:
+          type: string
+          enum: [aqeeqa, sadaqa, nadr, other]
+        animalType:
+          type: string
+          enum: [sheep, goat, cow, other]
+        country:
+          type: string
+        amount:
+          type: number
+        paymentMethod:
+          type: string
+          enum: [cash, transfer, other]
+        status:
+          type: string
+          enum: [new, in_progress, slaughtered, video_uploaded, delivered]
+        notes:
+          type: string
+        bookingDate:
+          type: string
+        executionDate:
+          type: string
+
+    UpdateStatusInput:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [new, in_progress, slaughtered, video_uploaded, delivered]
+      required:
+        - status
+
+    UploadLinkInput:
+      type: object
+      properties:
+        url:
+          type: string
+      required:
+        - url
+
+    Transaction:
+      type: object
+      properties:
+        id:
+          type: integer
+        pageId:
+          type: integer
+        pageName:
+          type: string
+        orderId:
+          type: integer
+        type:
+          type: string
+          enum: [income, expense, payment]
+        amount:
+          type: number
+        description:
+          type: string
+        createdAt:
+          type: string
+      required:
+        - id
+        - type
+        - amount
+        - createdAt
+
+    CreateTransactionInput:
+      type: object
+      properties:
+        pageId:
+          type: integer
+        orderId:
+          type: integer
+        type:
+          type: string
+          enum: [income, expense, payment]
+        amount:
+          type: number
+        description:
+          type: string
+      required:
+        - type
+        - amount
+
+    User:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        username:
+          type: string
+        role:
+          type: string
+          enum: [admin, receptionist, designer, executor]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+      required:
+        - id
+        - name
+        - username
+        - role
+        - isActive
+        - createdAt
+
+    CreateUserInput:
+      type: object
+      properties:
+        name:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [admin, receptionist, designer, executor]
+        isActive:
+          type: boolean
+      required:
+        - name
+        - username
+        - password
+        - role
+
+    DashboardStats:
+      type: object
+      properties:
+        totalOrders:
+          type: integer
+        newOrders:
+          type: integer
+        inProgressOrders:
+          type: integer
+        completedOrders:
+          type: integer
+        totalRevenue:
+          type: number
+        totalPages:
+          type: integer
+        recentOrders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+        ordersByServiceType:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        ordersByCountry:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        ordersByStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        monthlyRevenue:
+          type: array
+          items:
+            $ref: "#/components/schemas/MonthlyRevenue"
+      required:
+        - totalOrders
+        - newOrders
+        - inProgressOrders
+        - completedOrders
+        - totalRevenue
+        - totalPages
+        - recentOrders
+        - ordersByServiceType
+        - ordersByCountry
+        - ordersByStatus
+        - monthlyRevenue
+
+    ChartItem:
+      type: object
+      properties:
+        name:
+          type: string
+        value:
+          type: integer
+        label:
+          type: string
+      required:
+        - name
+        - value
+
+    MonthlyRevenue:
+      type: object
+      properties:
+        month:
+          type: string
+        revenue:
+          type: number
+        count:
+          type: integer
+      required:
+        - month
+        - revenue
+        - count
+
+    OrdersReport:
+      type: object
+      properties:
+        totalOrders:
+          type: integer
+        totalRevenue:
+          type: number
+        byServiceType:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        byCountry:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        byAnimalType:
+          type: array
+          items:
+            $ref: "#/components/schemas/ChartItem"
+        orders:
+          type: array
+          items:
+            $ref: "#/components/schemas/Order"
+      required:
+        - totalOrders
+        - totalRevenue
+        - byServiceType
+        - byCountry
+        - byAnimalType
+        - orders
