@@ -12,8 +12,11 @@ export interface Transaction {
   pageId?: number;
   pageName?: string;
   orderId?: number;
+  employeeId?: number;
+  employeeName?: string;
   type: TransactionType;
   amount: number;
+  paidTo?: string;
   description?: string;
   createdAt: string;
 }

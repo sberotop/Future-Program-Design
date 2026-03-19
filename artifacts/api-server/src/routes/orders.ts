@@ -172,6 +172,18 @@ router.post("/:id/upload-video", async (req, res) => {
   }
 });
 
+router.post("/:id/upload-receipt", async (req, res) => {
+  try {
+    const id = parseInt(req.params.id);
+    const { url } = req.body;
+    const [order] = await db.update(ordersTable).set({ receiptUrl: url }).where(eq(ordersTable.id, id)).returning();
+    if (!order) return res.status(404).json({ error: "Order not found" });
+    res.json(await enrichOrder(order));
+  } catch (err) {
+    res.status(500).json({ error: "Failed to upload receipt" });
+  }
+});
+
 router.delete("/:id", async (req, res) => {
   try {
     const id = parseInt(req.params.id);

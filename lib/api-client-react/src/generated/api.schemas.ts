@@ -92,6 +92,8 @@ export type OrderPaymentMethod =
 
 export const OrderPaymentMethod = {
   cash: "cash",
+  vodafone_cash: "vodafone_cash",
+  instapay: "instapay",
   transfer: "transfer",
   other: "other",
 } as const;
@@ -121,6 +123,7 @@ export interface Order {
   status: OrderStatus;
   beneficiaryName?: string;
   notes?: string;
+  receiptUrl?: string;
   designUrl?: string;
   videoUrl?: string;
   bookingDate?: string;
@@ -153,6 +156,8 @@ export type CreateOrderInputPaymentMethod =
 
 export const CreateOrderInputPaymentMethod = {
   cash: "cash",
+  vodafone_cash: "vodafone_cash",
+  instapay: "instapay",
   transfer: "transfer",
   other: "other",
 } as const;
@@ -197,6 +202,8 @@ export type UpdateOrderInputPaymentMethod =
 
 export const UpdateOrderInputPaymentMethod = {
   cash: "cash",
+  vodafone_cash: "vodafone_cash",
+  instapay: "instapay",
   transfer: "transfer",
   other: "other",
 } as const;
@@ -254,6 +261,9 @@ export const TransactionType = {
   income: "income",
   expense: "expense",
   payment: "payment",
+  salary: "salary",
+  loan: "loan",
+  loan_repayment: "loan_repayment",
 } as const;
 
 export interface Transaction {
@@ -261,8 +271,11 @@ export interface Transaction {
   pageId?: number;
   pageName?: string;
   orderId?: number;
+  employeeId?: number;
+  employeeName?: string;
   type: TransactionType;
   amount: number;
+  paidTo?: string;
   description?: string;
   createdAt: string;
 }
@@ -274,14 +287,39 @@ export const CreateTransactionInputType = {
   income: "income",
   expense: "expense",
   payment: "payment",
+  salary: "salary",
+  loan: "loan",
+  loan_repayment: "loan_repayment",
 } as const;
 
 export interface CreateTransactionInput {
   pageId?: number;
   orderId?: number;
+  employeeId?: number;
   type: CreateTransactionInputType;
   amount: number;
+  paidTo?: string;
   description?: string;
+}
+
+export interface Employee {
+  id: number;
+  name: string;
+  role: string;
+  phone?: string;
+  baseSalary: number;
+  notes?: string;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface CreateEmployeeInput {
+  name: string;
+  role: string;
+  phone?: string;
+  baseSalary?: number;
+  notes?: string;
+  isActive?: boolean;
 }
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole];

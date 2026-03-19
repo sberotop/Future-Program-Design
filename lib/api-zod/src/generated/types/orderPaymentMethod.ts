@@ -11,6 +11,8 @@ export type OrderPaymentMethod =
 
 export const OrderPaymentMethod = {
   cash: "cash",
+  vodafone_cash: "vodafone_cash",
+  instapay: "instapay",
   transfer: "transfer",
   other: "other",
 } as const;

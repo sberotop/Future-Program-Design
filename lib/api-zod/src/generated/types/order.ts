@@ -25,6 +25,7 @@ export interface Order {
   status: OrderStatus;
   beneficiaryName?: string;
   notes?: string;
+  receiptUrl?: string;
   designUrl?: string;
   videoUrl?: string;
   bookingDate?: string;

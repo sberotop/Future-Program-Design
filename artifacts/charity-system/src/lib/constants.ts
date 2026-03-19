@@ -32,8 +32,18 @@ export const ANIMAL_TYPE_ARABIC: Record<OrderAnimalType, string> = {
 
 export const PAYMENT_METHOD_ARABIC: Record<OrderPaymentMethod, string> = {
   [OrderPaymentMethod.cash]: "نقداً",
+  [OrderPaymentMethod.vodafone_cash]: "فودافون كاش",
+  [OrderPaymentMethod.instapay]: "إنستا باي",
   [OrderPaymentMethod.transfer]: "تحويل بنكي",
   [OrderPaymentMethod.other]: "أخرى",
+};
+
+export const PAYMENT_METHOD_ICONS: Record<OrderPaymentMethod, string> = {
+  [OrderPaymentMethod.cash]: "💵",
+  [OrderPaymentMethod.vodafone_cash]: "📱",
+  [OrderPaymentMethod.instapay]: "⚡",
+  [OrderPaymentMethod.transfer]: "🏦",
+  [OrderPaymentMethod.other]: "💳",
 };
 
 export const PAGE_TYPE_ARABIC: Record<PageType, string> = {
@@ -43,9 +53,30 @@ export const PAGE_TYPE_ARABIC: Record<PageType, string> = {
 };
 
 export const TRANSACTION_TYPE_ARABIC: Record<TransactionType, string> = {
-  [TransactionType.income]: "إيداع (دخل)",
-  [TransactionType.expense]: "سحب (مصروف)",
+  [TransactionType.income]: "إيداع",
+  [TransactionType.expense]: "مصروف",
   [TransactionType.payment]: "تسديد",
+  [TransactionType.salary]: "راتب موظف",
+  [TransactionType.loan]: "سلفة موظف",
+  [TransactionType.loan_repayment]: "سداد سلفة",
+};
+
+export const TRANSACTION_TYPE_COLORS: Record<TransactionType, string> = {
+  [TransactionType.income]: "bg-emerald-100 text-emerald-800 border-emerald-200",
+  [TransactionType.expense]: "bg-rose-100 text-rose-800 border-rose-200",
+  [TransactionType.payment]: "bg-blue-100 text-blue-800 border-blue-200",
+  [TransactionType.salary]: "bg-violet-100 text-violet-800 border-violet-200",
+  [TransactionType.loan]: "bg-amber-100 text-amber-800 border-amber-200",
+  [TransactionType.loan_repayment]: "bg-teal-100 text-teal-800 border-teal-200",
+};
+
+export const TRANSACTION_IS_DEBIT: Record<TransactionType, boolean> = {
+  [TransactionType.income]: false,
+  [TransactionType.expense]: true,
+  [TransactionType.payment]: true,
+  [TransactionType.salary]: true,
+  [TransactionType.loan]: true,
+  [TransactionType.loan_repayment]: false,
 };
 
 export const ROLE_ARABIC: Record<UserRole, string> = {
@@ -55,6 +86,6 @@ export const ROLE_ARABIC: Record<UserRole, string> = {
   [UserRole.executor]: "منفذ",
 };
 
-export const FORMAT_CURRENCY = (amount: number) => {
-  return new Intl.NumberFormat('ar-EG', { style: 'currency', currency: 'EGP' }).format(amount);
+export const FORMAT_CURRENCY = (amount: number | string) => {
+  return new Intl.NumberFormat('ar-EG', { style: 'currency', currency: 'EGP' }).format(Number(amount));
 };

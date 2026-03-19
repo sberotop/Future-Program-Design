@@ -17,6 +17,7 @@ export const ordersTable = pgTable("orders", {
   status: text("status").notNull().default("new"),
   beneficiaryName: text("beneficiary_name"),
   notes: text("notes"),
+  receiptUrl: text("receipt_url"),
   designUrl: text("design_url"),
   videoUrl: text("video_url"),
   bookingDate: text("booking_date"),

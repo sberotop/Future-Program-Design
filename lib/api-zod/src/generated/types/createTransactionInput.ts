@@ -10,7 +10,9 @@ import type { CreateTransactionInputType } from "./createTransactionInputType";
 export interface CreateTransactionInput {
   pageId?: number;
   orderId?: number;
+  employeeId?: number;
   type: CreateTransactionInputType;
   amount: number;
+  paidTo?: string;
   description?: string;
 }

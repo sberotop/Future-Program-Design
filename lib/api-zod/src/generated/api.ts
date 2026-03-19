@@ -153,7 +153,13 @@ export const GetOrdersResponseItem = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -163,6 +169,7 @@ export const GetOrdersResponseItem = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -182,7 +189,13 @@ export const CreateOrderBody = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -207,7 +220,13 @@ export const GetOrderResponse = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -217,6 +236,7 @@ export const GetOrderResponse = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -239,7 +259,9 @@ export const UpdateOrderBody = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]).optional(),
   country: zod.string().optional(),
   amount: zod.number().optional(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]).optional(),
+  paymentMethod: zod
+    .enum(["cash", "vodafone_cash", "instapay", "transfer", "other"])
+    .optional(),
   status: zod
     .enum(["new", "in_progress", "slaughtered", "video_uploaded", "delivered"])
     .optional(),
@@ -260,7 +282,13 @@ export const UpdateOrderResponse = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -270,6 +298,7 @@ export const UpdateOrderResponse = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -317,7 +346,13 @@ export const UpdateOrderStatusResponse = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -327,6 +362,7 @@ export const UpdateOrderStatusResponse = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -356,7 +392,13 @@ export const UploadDesignResponse = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -366,6 +408,7 @@ export const UploadDesignResponse = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
@@ -395,7 +438,13 @@ export const UploadVideoResponse = zod.object({
   animalType: zod.enum(["sheep", "goat", "cow", "other"]),
   country: zod.string(),
   amount: zod.number(),
-  paymentMethod: zod.enum(["cash", "transfer", "other"]),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
   status: zod.enum([
     "new",
     "in_progress",
@@ -405,11 +454,124 @@ export const UploadVideoResponse = zod.object({
   ]),
   beneficiaryName: zod.string().optional(),
   notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
   designUrl: zod.string().optional(),
   videoUrl: zod.string().optional(),
   bookingDate: zod.string().optional(),
   executionDate: zod.string().optional(),
   createdAt: zod.string(),
+});
+
+/**
+ * @summary Upload payment receipt link for an order
+ */
+export const UploadReceiptParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UploadReceiptBody = zod.object({
+  url: zod.string(),
+});
+
+export const UploadReceiptResponse = zod.object({
+  id: zod.number(),
+  orderNumber: zod.string(),
+  clientName: zod.string(),
+  clientPhone: zod.string().optional(),
+  pageId: zod.number().optional(),
+  pageName: zod.string().optional(),
+  serviceType: zod.enum(["aqeeqa", "sadaqa", "nadr", "other"]),
+  animalType: zod.enum(["sheep", "goat", "cow", "other"]),
+  country: zod.string(),
+  amount: zod.number(),
+  paymentMethod: zod.enum([
+    "cash",
+    "vodafone_cash",
+    "instapay",
+    "transfer",
+    "other",
+  ]),
+  status: zod.enum([
+    "new",
+    "in_progress",
+    "slaughtered",
+    "video_uploaded",
+    "delivered",
+  ]),
+  beneficiaryName: zod.string().optional(),
+  notes: zod.string().optional(),
+  receiptUrl: zod.string().optional(),
+  designUrl: zod.string().optional(),
+  videoUrl: zod.string().optional(),
+  bookingDate: zod.string().optional(),
+  executionDate: zod.string().optional(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Get all employees
+ */
+export const GetEmployeesResponseItem = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  role: zod.string(),
+  phone: zod.string().optional(),
+  baseSalary: zod.number(),
+  notes: zod.string().optional(),
+  isActive: zod.boolean(),
+  createdAt: zod.string(),
+});
+export const GetEmployeesResponse = zod.array(GetEmployeesResponseItem);
+
+/**
+ * @summary Create a new employee
+ */
+export const CreateEmployeeBody = zod.object({
+  name: zod.string(),
+  role: zod.string(),
+  phone: zod.string().optional(),
+  baseSalary: zod.number().optional(),
+  notes: zod.string().optional(),
+  isActive: zod.boolean().optional(),
+});
+
+/**
+ * @summary Update an employee
+ */
+export const UpdateEmployeeParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const UpdateEmployeeBody = zod.object({
+  name: zod.string(),
+  role: zod.string(),
+  phone: zod.string().optional(),
+  baseSalary: zod.number().optional(),
+  notes: zod.string().optional(),
+  isActive: zod.boolean().optional(),
+});
+
+export const UpdateEmployeeResponse = zod.object({
+  id: zod.number(),
+  name: zod.string(),
+  role: zod.string(),
+  phone: zod.string().optional(),
+  baseSalary: zod.number(),
+  notes: zod.string().optional(),
+  isActive: zod.boolean(),
+  createdAt: zod.string(),
+});
+
+/**
+ * @summary Delete an employee
+ */
+export const DeleteEmployeeParams = zod.object({
+  id: zod.coerce.number(),
+});
+
+export const DeleteEmployeeResponse = zod.object({
+  success: zod.boolean(),
+  message: zod.string().optional(),
 });
 
 /**
@@ -425,8 +587,18 @@ export const GetTransactionsResponseItem = zod.object({
   pageId: zod.number().optional(),
   pageName: zod.string().optional(),
   orderId: zod.number().optional(),
-  type: zod.enum(["income", "expense", "payment"]),
+  employeeId: zod.number().optional(),
+  employeeName: zod.string().optional(),
+  type: zod.enum([
+    "income",
+    "expense",
+    "payment",
+    "salary",
+    "loan",
+    "loan_repayment",
+  ]),
   amount: zod.number(),
+  paidTo: zod.string().optional(),
   description: zod.string().optional(),
   createdAt: zod.string(),
 });
@@ -438,8 +610,17 @@ export const GetTransactionsResponse = zod.array(GetTransactionsResponseItem);
 export const CreateTransactionBody = zod.object({
   pageId: zod.number().optional(),
   orderId: zod.number().optional(),
-  type: zod.enum(["income", "expense", "payment"]),
+  employeeId: zod.number().optional(),
+  type: zod.enum([
+    "income",
+    "expense",
+    "payment",
+    "salary",
+    "loan",
+    "loan_repayment",
+  ]),
   amount: zod.number(),
+  paidTo: zod.string().optional(),
   description: zod.string().optional(),
 });
 
@@ -525,7 +706,13 @@ export const GetDashboardStatsResponse = zod.object({
       animalType: zod.enum(["sheep", "goat", "cow", "other"]),
       country: zod.string(),
       amount: zod.number(),
-      paymentMethod: zod.enum(["cash", "transfer", "other"]),
+      paymentMethod: zod.enum([
+        "cash",
+        "vodafone_cash",
+        "instapay",
+        "transfer",
+        "other",
+      ]),
       status: zod.enum([
         "new",
         "in_progress",
@@ -535,6 +722,7 @@ export const GetDashboardStatsResponse = zod.object({
       ]),
       beneficiaryName: zod.string().optional(),
       notes: zod.string().optional(),
+      receiptUrl: zod.string().optional(),
       designUrl: zod.string().optional(),
       videoUrl: zod.string().optional(),
       bookingDate: zod.string().optional(),
@@ -617,7 +805,13 @@ export const GetOrdersReportResponse = zod.object({
       animalType: zod.enum(["sheep", "goat", "cow", "other"]),
       country: zod.string(),
       amount: zod.number(),
-      paymentMethod: zod.enum(["cash", "transfer", "other"]),
+      paymentMethod: zod.enum([
+        "cash",
+        "vodafone_cash",
+        "instapay",
+        "transfer",
+        "other",
+      ]),
       status: zod.enum([
         "new",
         "in_progress",
@@ -627,6 +821,7 @@ export const GetOrdersReportResponse = zod.object({
       ]),
       beneficiaryName: zod.string().optional(),
       notes: zod.string().optional(),
+      receiptUrl: zod.string().optional(),
       designUrl: zod.string().optional(),
       videoUrl: zod.string().optional(),
       bookingDate: zod.string().optional(),
