@@ -23,9 +23,7 @@ export interface Order {
   amount: number;
   paymentMethod: OrderPaymentMethod;
   status: OrderStatus;
-  beneficiaryName?: string;
   notes?: string;
-  receiptUrl?: string;
   designUrl?: string;
   videoUrl?: string;
   bookingDate?: string;

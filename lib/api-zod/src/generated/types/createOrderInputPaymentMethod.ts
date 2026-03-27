@@ -11,8 +11,6 @@ export type CreateOrderInputPaymentMethod =
 
 export const CreateOrderInputPaymentMethod = {
   cash: "cash",
-  vodafone_cash: "vodafone_cash",
-  instapay: "instapay",
   transfer: "transfer",
   other: "other",
 } as const;

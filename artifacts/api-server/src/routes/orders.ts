@@ -65,7 +65,6 @@ router.post("/", async (req, res) => {
     const { clientName, clientPhone, pageId, serviceType, animalType, country, amount, paymentMethod, notes, bookingDate, executionDate } = req.body;
     const orderNumber = generateOrderNumber();
 
-    const { beneficiaryName } = req.body;
     const [order] = await db.insert(ordersTable).values({
       orderNumber,
       clientName,
@@ -77,7 +76,6 @@ router.post("/", async (req, res) => {
       amount: String(amount || 0),
       paymentMethod: paymentMethod || "cash",
       status: "new",
-      beneficiaryName: beneficiaryName || null,
       notes,
       bookingDate,
       executionDate,
@@ -109,7 +107,6 @@ router.put("/:id", async (req, res) => {
     const id = parseInt(req.params.id);
     const { clientName, clientPhone, pageId, serviceType, animalType, country, amount, paymentMethod, status, notes, bookingDate, executionDate } = req.body;
 
-    const { beneficiaryName } = req.body;
     const [order] = await db.update(ordersTable).set({
       clientName,
       clientPhone,
@@ -120,7 +117,6 @@ router.put("/:id", async (req, res) => {
       amount: amount !== undefined ? String(amount) : undefined,
       paymentMethod,
       status,
-      beneficiaryName: beneficiaryName ?? undefined,
       notes,
       bookingDate,
       executionDate,
@@ -169,18 +165,6 @@ router.post("/:id/upload-video", async (req, res) => {
     res.json(await enrichOrder(order));
   } catch (err) {
     res.status(500).json({ error: "Failed to upload video" });
-  }
-});
-
-router.post("/:id/upload-receipt", async (req, res) => {
-  try {
-    const id = parseInt(req.params.id);
-    const { url } = req.body;
-    const [order] = await db.update(ordersTable).set({ receiptUrl: url }).where(eq(ordersTable.id, id)).returning();
-    if (!order) return res.status(404).json({ error: "Order not found" });
-    res.json(await enrichOrder(order));
-  } catch (err) {
-    res.status(500).json({ error: "Failed to upload receipt" });
   }
 });
 

@@ -13,7 +13,4 @@ export const CreateTransactionInputType = {
   income: "income",
   expense: "expense",
   payment: "payment",
-  salary: "salary",
-  loan: "loan",
-  loan_repayment: "loan_repayment",
 } as const;

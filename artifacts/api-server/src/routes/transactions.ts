@@ -1,28 +1,15 @@
 import { Router } from "express";
 import { db } from "@workspace/db";
-import { transactionsTable, pagesTable, employeesTable } from "@workspace/db/schema";
+import { transactionsTable, pagesTable } from "@workspace/db/schema";
 import { eq, sql } from "drizzle-orm";
 
 const router = Router();
-
-const enrichTransaction = async (t: typeof transactionsTable.$inferSelect) => {
-  let pageName = null;
-  let employeeName = null;
-  if (t.pageId) {
-    const [page] = await db.select({ name: pagesTable.name }).from(pagesTable).where(eq(pagesTable.id, t.pageId));
-    pageName = page?.name;
-  }
-  if (t.employeeId) {
-    const [emp] = await db.select({ name: employeesTable.name }).from(employeesTable).where(eq(employeesTable.id, t.employeeId));
-    employeeName = emp?.name;
-  }
-  return { ...t, amount: Number(t.amount), pageName, employeeName };
-};
 
 router.get("/", async (req, res) => {
   try {
     const { pageId, type } = req.query;
     let transactions;
+
     if (pageId) {
       transactions = await db.select().from(transactionsTable)
         .where(eq(transactionsTable.pageId, parseInt(pageId as string)))
@@ -30,7 +17,16 @@ router.get("/", async (req, res) => {
     } else {
       transactions = await db.select().from(transactionsTable).orderBy(transactionsTable.createdAt);
     }
-    const enriched = await Promise.all(transactions.map(enrichTransaction));
+
+    const enriched = await Promise.all(transactions.map(async (t) => {
+      let pageName = null;
+      if (t.pageId) {
+        const [page] = await db.select({ name: pagesTable.name }).from(pagesTable).where(eq(pagesTable.id, t.pageId));
+        pageName = page?.name;
+      }
+      return { ...t, amount: Number(t.amount), pageName };
+    }));
+
     res.json(enriched.reverse());
   } catch (err) {
     res.status(500).json({ error: "Failed to fetch transactions" });
@@ -39,15 +35,13 @@ router.get("/", async (req, res) => {
 
 router.post("/", async (req, res) => {
   try {
-    const { pageId, orderId, employeeId, type, amount, paidTo, description } = req.body;
+    const { pageId, orderId, type, amount, description } = req.body;
 
     const [transaction] = await db.insert(transactionsTable).values({
       pageId: pageId || null,
       orderId: orderId || null,
-      employeeId: employeeId || null,
       type,
       amount: String(amount),
-      paidTo: paidTo || null,
       description,
     }).returning();
 
@@ -57,20 +51,15 @@ router.post("/", async (req, res) => {
           totalIncome: sql`total_income + ${amount}`,
           balance: sql`balance + ${amount}`,
         }).where(eq(pagesTable.id, pageId));
-      } else if (["expense", "payment", "salary", "loan"].includes(type)) {
+      } else if (type === "expense" || type === "payment") {
         await db.update(pagesTable).set({
           totalExpenses: sql`total_expenses + ${amount}`,
           balance: sql`balance - ${amount}`,
         }).where(eq(pagesTable.id, pageId));
-      } else if (type === "loan_repayment") {
-        await db.update(pagesTable).set({
-          totalIncome: sql`total_income + ${amount}`,
-          balance: sql`balance + ${amount}`,
-        }).where(eq(pagesTable.id, pageId));
       }
     }
 
-    res.status(201).json(await enrichTransaction(transaction));
+    res.status(201).json({ ...transaction, amount: Number(transaction.amount) });
   } catch (err) {
     res.status(500).json({ error: "Failed to create transaction" });
   }

@@ -20,7 +20,6 @@ export interface UpdateOrderInput {
   amount?: number;
   paymentMethod?: UpdateOrderInputPaymentMethod;
   status?: UpdateOrderInputStatus;
-  beneficiaryName?: string;
   notes?: string;
   bookingDate?: string;
   executionDate?: string;

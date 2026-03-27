@@ -17,8 +17,6 @@ tags:
     description: Financial transactions
   - name: users
     description: User management
-  - name: employees
-    description: Employees management
   - name: reports
     description: Reports and statistics
   - name: dashboard
@@ -339,105 +337,6 @@ paths:
               schema:
                 $ref: "#/components/schemas/Order"
 
-  /orders/{id}/upload-receipt:
-    post:
-      operationId: uploadReceipt
-      tags: [orders]
-      summary: Upload payment receipt link for an order
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/UploadLinkInput"
-      responses:
-        "200":
-          description: Updated order
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Order"
-
-  /employees:
-    get:
-      operationId: getEmployees
-      tags: [employees]
-      summary: Get all employees
-      responses:
-        "200":
-          description: List of employees
-          content:
-            application/json:
-              schema:
-                type: array
-                items:
-                  $ref: "#/components/schemas/Employee"
-    post:
-      operationId: createEmployee
-      tags: [employees]
-      summary: Create a new employee
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CreateEmployeeInput"
-      responses:
-        "201":
-          description: Created employee
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Employee"
-
-  /employees/{id}:
-    put:
-      operationId: updateEmployee
-      tags: [employees]
-      summary: Update an employee
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              $ref: "#/components/schemas/CreateEmployeeInput"
-      responses:
-        "200":
-          description: Updated employee
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Employee"
-    delete:
-      operationId: deleteEmployee
-      tags: [employees]
-      summary: Delete an employee
-      parameters:
-        - name: id
-          in: path
-          required: true
-          schema:
-            type: integer
-      responses:
-        "200":
-          description: Deleted
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/SuccessResponse"
-
   /transactions:
     get:
       operationId: getTransactions
@@ -729,15 +628,11 @@ components:
           type: number
         paymentMethod:
           type: string
-          enum: [cash, vodafone_cash, instapay, transfer, other]
+          enum: [cash, transfer, other]
         status:
           type: string
           enum: [new, in_progress, slaughtered, video_uploaded, delivered]
-        beneficiaryName:
-          type: string
         notes:
-          type: string
-        receiptUrl:
           type: string
         designUrl:
           type: string
@@ -782,9 +677,7 @@ components:
           type: number
         paymentMethod:
           type: string
-          enum: [cash, vodafone_cash, instapay, transfer, other]
-        beneficiaryName:
-          type: string
+          enum: [cash, transfer, other]
         notes:
           type: string
         bookingDate:
@@ -820,12 +713,10 @@ components:
           type: number
         paymentMethod:
           type: string
-          enum: [cash, vodafone_cash, instapay, transfer, other]
+          enum: [cash, transfer, other]
         status:
           type: string
           enum: [new, in_progress, slaughtered, video_uploaded, delivered]
-        beneficiaryName:
-          type: string
         notes:
           type: string
         bookingDate:
@@ -861,17 +752,11 @@ components:
           type: string
         orderId:
           type: integer
-        employeeId:
-          type: integer
-        employeeName:
-          type: string
         type:
           type: string
-          enum: [income, expense, payment, salary, loan, loan_repayment]
+          enum: [income, expense, payment]
         amount:
           type: number
-        paidTo:
-          type: string
         description:
           type: string
         createdAt:
@@ -889,66 +774,16 @@ components:
           type: integer
         orderId:
           type: integer
-        employeeId:
-          type: integer
         type:
           type: string
-          enum: [income, expense, payment, salary, loan, loan_repayment]
+          enum: [income, expense, payment]
         amount:
           type: number
-        paidTo:
-          type: string
         description:
           type: string
       required:
         - type
         - amount
-
-    Employee:
-      type: object
-      properties:
-        id:
-          type: integer
-        name:
-          type: string
-        role:
-          type: string
-        phone:
-          type: string
-        baseSalary:
-          type: number
-        notes:
-          type: string
-        isActive:
-          type: boolean
-        createdAt:
-          type: string
-      required:
-        - id
-        - name
-        - role
-        - baseSalary
-        - isActive
-        - createdAt
-
-    CreateEmployeeInput:
-      type: object
-      properties:
-        name:
-          type: string
-        role:
-          type: string
-        phone:
-          type: string
-        baseSalary:
-          type: number
-        notes:
-          type: string
-        isActive:
-          type: boolean
-      required:
-        - name
-        - role
 
     User:
       type: object

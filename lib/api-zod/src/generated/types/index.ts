@@ -7,7 +7,6 @@
  */
 
 export * from "./chartItem";
-export * from "./createEmployeeInput";
 export * from "./createOrderInput";
 export * from "./createOrderInputAnimalType";
 export * from "./createOrderInputPaymentMethod";
@@ -19,7 +18,6 @@ export * from "./createTransactionInputType";
 export * from "./createUserInput";
 export * from "./createUserInputRole";
 export * from "./dashboardStats";
-export * from "./employee";
 export * from "./getOrdersParams";
 export * from "./getOrdersReportParams";
 export * from "./getTransactionsParams";
